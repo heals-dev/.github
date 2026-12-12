@@ -11,12 +11,37 @@ Your detectors detect; heals contains, restores known-good and leaves proof.
 Every step is signed, every fix is verified against a health contract, and a
 person decides whenever it matters.
 
+### The healer
+
 | Repository | What's in it |
 |---|---|
-| [app](https://github.com/heals-dev/app) | The healer (Elixir), heal-k8s for Kubernetes, the BEAM probe, the protocol |
-| [sdk-go](https://github.com/heals-dev/sdk-go) · [sdk-py](https://github.com/heals-dev/sdk-py) · [sdk-rs](https://github.com/heals-dev/sdk-rs) | SDKs that connect Go, Python and Rust services to heals |
-| [cookbooks](https://github.com/heals-dev/cookbooks) | Recipes that break something real and show what heals does about it, on a polyglot shop (kind or k3s) |
-| [skills](https://github.com/heals-dev/skills) | Agent skills for putting heals on your own app (a Claude Code plugin marketplace) |
+| [app](https://github.com/heals-dev/app) | The healer (Elixir/OTP): triage, health contracts, runbooks, the policy gate, approvals (CLI, webhooks, OIDC), signed steps and the hash-chained intent log. Also heal-k8s (Go) for Kubernetes, the BEAM probe for Elixir apps, and the probe protocol |
+
+### Connect your services
+
+| Repository | What's in it |
+|---|---|
+| [sdk-go](https://github.com/heals-dev/sdk-go) | Go SDK: register remedies, report signals and vitals, run signed treatments from the healer |
+| [sdk-py](https://github.com/heals-dev/sdk-py) | Python SDK, the same for Python services |
+| [sdk-rs](https://github.com/heals-dev/sdk-rs) | Rust SDK, the same for Rust services |
+
+Services that already send OpenTelemetry or Prometheus Alertmanager alerts can
+report to heals without any SDK.
+
+### Try it and build with it
+
+| Repository | What's in it |
+|---|---|
+| [cookbooks](https://github.com/heals-dev/cookbooks) | The polyglot shop (four services in Elixir, Go, Python and Rust) on kind or k3s, and recipes that break it on purpose: a poison message, a bad deploy, a shell in a pod (Falco, Tetragon), new outbound connections (Cilium with Hubble), a privileged deploy (Kyverno), an unsigned image (cosign), config drift and Shirudo. Each with a recording of a real run |
+| [skills](https://github.com/heals-dev/skills) | Agent skills for putting heals on your own app: read the app, connect each service, write health contracts and runbooks, run a healer, prove it by breaking something. A Claude Code plugin marketplace |
+
+### Docs
+
+Design, architecture, the security audits and the roadmap are on
+[heals.dev](https://heals.dev): [Docs](https://heals.dev/docs.html) ·
+[Developers](https://heals.dev/developers.html) ·
+[Security](https://heals.dev/security.html) ·
+[Roadmap](https://heals.dev/roadmap.html).
 
 **Try it:** [the cookbooks](https://github.com/heals-dev/cookbooks) bring up the
 shop with `./playground.sh up`, then break it and watch heals fix it.
