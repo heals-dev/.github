@@ -37,8 +37,11 @@ report to heals without any SDK.
 
 ### Docs
 
-Design, architecture, the security audits and the roadmap are on
-[heals.dev](https://heals.dev): [Docs](https://heals.dev/docs.html) ·
+| Repository | What's in it |
+|---|---|
+| [docs](https://github.com/heals-dev/docs) | Design and architecture, the protocol and cryptography, health contracts, approvals, the security model, every security audit run with its fixes, ADRs, the roadmap, and the atlas: a visual overview of the whole project |
+
+Also on [heals.dev](https://heals.dev): [Docs](https://heals.dev/docs.html) ·
 [Developers](https://heals.dev/developers.html) ·
 [Security](https://heals.dev/security.html) ·
 [Roadmap](https://heals.dev/roadmap.html).
